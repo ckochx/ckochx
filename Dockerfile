@@ -1,5 +1,5 @@
 # Use the official Elixir image as base
-FROM elixir:1.18-alpine AS builder
+FROM elixir:1.20.5-otp-29-alpine AS builder
 
 # Install build dependencies
 RUN apk add --no-cache git build-base
@@ -34,7 +34,7 @@ RUN mix compile --warnings-as-errors
 RUN mix release
 
 # Runtime stage
-FROM elixir:1.18-alpine AS runtime
+FROM elixir:1.20.5-otp-29-alpine AS runtime
 
 # Install only the runtime dependencies we need
 RUN apk add --no-cache \

@@ -82,6 +82,42 @@ defmodule Ckochx.BlogTest do
       end
     end
 
+    test "elixir code blocks are highlighted with makeup" do
+      post = Blog.get_post("elixir-web-servers")
+
+      assert post.content =~ ~s(<code class="makeup elixir">)
+      assert post.content =~ ~s(<span class="kd">defmodule</span>)
+    end
+
+    test "code blocks in other languages are rendered with escaped content" do
+      post = Blog.get_post("getting-started")
+
+      assert post.content =~ "<pre"
+      assert post.content =~ "git clone &lt;repository-url&gt;"
+    end
+
+    test "html inside fenced code blocks is escaped, not rendered" do
+      post = Blog.get_post("tailwind-styling")
+
+      assert post.content =~ "&lt;div class=&quot;bg-white p-6 rounded-lg shadow-lg&quot;&gt;"
+      refute post.content =~ ~s(<div class="bg-white p-6 rounded-lg shadow-lg">)
+    end
+
+    test "straight quotes and apostrophes are rendered as typographic quotes" do
+      post = Blog.get_post("building-elixir-no-deps")
+
+      assert post.content =~ "“Elixir is all you need"
+      assert post.content =~ "that’s built with dozens"
+    end
+
+    test "github flavored markdown tables are rendered" do
+      post = Blog.get_post("elixir-web-servers")
+
+      assert post.content =~ "<table"
+      assert post.content =~ "<th"
+      refute post.content =~ ~r/^\|.*\|$/m
+    end
+
     test "posts have proper HTML content (converted from markdown)" do
       posts = Blog.list_posts()
 

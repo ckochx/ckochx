@@ -42,7 +42,8 @@ defmodule Ckochx.Blog do
     build: Post,
     from: Application.app_dir(:ckochx, "priv/blog/posts/**/*.md"),
     as: :posts,
-    highlighters: [:makeup_elixir, :makeup_erlang]
+    highlighters: [:makeup_elixir, :makeup_erlang],
+    comrak_options: [parse: [smart: true]]
 
   @doc "Get all blog posts, sorted by date (newest first)"
   def list_posts do
