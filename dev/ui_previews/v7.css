@@ -1,0 +1,47 @@
+/* v7 */
+:root { color-scheme: dark; }
+body {
+  --ink: #fff4d7;
+  --muted: #d9d5b9;
+  --accent: #f4ca83;
+  --surface: #233831;
+  --row: #2b4438;
+  --line: #617265;
+  --backdrop: radial-gradient(ellipse at 60% 0, #324839, #14251e 48rem);
+  --radius: 0;
+  font: 1.11rem/1.72 Georgia, serif;
+}
+.site-header { background: #172921; }
+.site-header nav { padding-block: 1.25rem; }
+.brand span { background: #f4ca83; color: #1d2c24; border-radius: 50%; }
+h1, h2, h3 { font-weight: 400; }
+main { max-width: 45rem; }
+main > .text-center:first-child { text-align: left; padding-block: 1.6rem 2.5rem; }
+main > .text-center:first-child h1 {
+  color: var(--ink);
+  background: none;
+  font-size: clamp(3.75rem, 11vw, 7rem);
+  line-height: .95;
+  letter-spacing: -.055em;
+  font-style: italic;
+}
+main > .text-center:first-child p { margin: 1rem 0 0; font-size: 1.3rem; }
+:is(.page-home, .page-index) main > section:first-of-type {
+  border: 1px solid var(--line);
+  border-left: .3rem solid var(--accent);
+}
+:is(.page-home, .page-index) section > .text-center { text-align: left; }
+:is(.page-home, .page-index) section > ul li { padding-inline: 0; background: transparent; border-bottom: 1px dotted var(--line); }
+:is(.page-home, .page-index) article { border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: .8rem 0 1.6rem; }
+article h2 { font-size: clamp(1.65rem, 5vw, 2.35rem); }
+article .space-x-4, .nav-links, .brand { font-family: system-ui, sans-serif; }
+.page-post article > div:first-of-type { border-inline: 0; padding-inline: 0; background: transparent; }
+.prose :is(code, pre) { font-family: ui-monospace, Menlo, monospace; }
+@media (min-width: 65rem) {
+  .site-header { position: fixed; inset: 0 auto 0 0; width: 14rem; border-right: 1px solid var(--line); }
+  .site-header nav, .nav-links { flex-direction: column; align-items: flex-start; }
+  .site-header nav { padding: 3.1rem 1.75rem; gap: 3rem; }
+  .nav-links { gap: .65rem; }
+  .pages, footer { margin-left: 14rem; }
+  .page { scroll-margin-top: 1rem; }
+}

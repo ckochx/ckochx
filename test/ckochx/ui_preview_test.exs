@@ -4,8 +4,14 @@ defmodule Ckochx.UiPreviewTest do
   alias Ckochx.Blog
   alias Ckochx.UiPreview
 
+  @versions ~w(v1 v2 v2a v2b v3 v4 v5 v6 v7 v8)
+
+  test "the generator exports all ten named designs" do
+    assert UiPreview.versions() == @versions
+  end
+
   test "each standalone preview includes the existing pages and self-contained navigation" do
-    for version <- ~w(v1 v2 v3 v4) do
+    for version <- @versions do
       html = UiPreview.render(version)
 
       assert html =~ ~s(data-version="#{version}")
@@ -24,15 +30,19 @@ defmodule Ckochx.UiPreviewTest do
 
       ids = Regex.scan(~r/ id="([^"]+)"/, html, capture: :all_but_first)
       assert length(ids) == length(Enum.uniq(ids))
+
+      for [target] <- Regex.scan(~r/ href="#([^"]+)"/, html, capture: :all_but_first) do
+        assert [target] in ids
+      end
     end
   end
 
-  test "the four previews include only their own design stylesheet" do
-    for version <- ~w(v1 v2 v3 v4) do
+  test "the previews include only their own design stylesheet" do
+    for version <- @versions do
       html = UiPreview.render(version)
       assert html =~ "/* #{version} */"
 
-      for other <- ~w(v1 v2 v3 v4) -- [version] do
+      for other <- @versions -- [version] do
         refute html =~ "/* #{other} */"
       end
     end

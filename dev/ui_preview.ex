@@ -9,8 +9,14 @@ defmodule Ckochx.UiPreview do
   @designs %{
     "v1" => "Type & rhythm",
     "v2" => "Indigo & teal",
+    "v2a" => "Indigo Studio",
+    "v2b" => "Teal Ledger",
     "v3" => "Card details",
-    "v4" => "Editorial index"
+    "v4" => "Editorial index",
+    "v5" => "Terminal",
+    "v6" => "Signal Poster",
+    "v7" => "Forest Reading Room",
+    "v8" => "Bookshelf"
   }
 
   def versions, do: Enum.sort(Map.keys(@designs))

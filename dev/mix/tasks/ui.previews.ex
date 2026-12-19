@@ -3,7 +3,7 @@ defmodule Mix.Tasks.Ui.Previews do
 
   alias Ckochx.UiPreview
 
-  @shortdoc "Export four standalone ckochx UI previews"
+  @shortdoc "Export standalone ckochx UI previews"
   @requirements ["compile"]
 
   @impl Mix.Task
