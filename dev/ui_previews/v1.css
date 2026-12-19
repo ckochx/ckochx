@@ -1,0 +1,11 @@
+/* v1 */
+main { width: min(100% - 2.5rem, 51rem); padding-block: clamp(3.3rem, 8vw, 5.6rem); }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
+h1 { font-size: clamp(3.2rem, 9vw, 5.25rem); letter-spacing: -.055em; }
+h2 { font-size: clamp(1.4rem, 4vw, 1.8rem); letter-spacing: -.026em; }
+main > .text-center:first-child { margin-bottom: clamp(2.9rem, 7vw, 4.2rem); }
+main > .text-center:first-child p { max-width: 32rem; line-height: 1.65; }
+section > .space-y-8 { gap: 1.4rem; }
+article > p { max-width: 60ch; line-height: 1.72; }
+.prose { font: 1.13rem/1.78 Georgia, "Times New Roman", serif; max-width: 65ch; margin-inline: auto; }
+.prose :is(pre, code) { font-family: ui-monospace, monospace; font-size: .86em; }
