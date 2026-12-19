@@ -7,6 +7,16 @@ defmodule Mix.Tasks.Ui.Previews do
   @requirements ["compile"]
 
   @impl Mix.Task
+  def run([directory, "--terminal"]) do
+    File.mkdir_p!(directory)
+
+    for theme <- ~w(light dark) do
+      path = Path.join(directory, "ckochx-v5-#{theme}.html")
+      File.write!(path, UiPreview.render_terminal(theme))
+      Mix.shell().info(path)
+    end
+  end
+
   def run([directory]) do
     File.mkdir_p!(directory)
 
@@ -17,5 +27,5 @@ defmodule Mix.Tasks.Ui.Previews do
     end)
   end
 
-  def run(_args), do: Mix.raise("Usage: mix ui.previews OUTPUT_DIRECTORY")
+  def run(_args), do: Mix.raise("Usage: mix ui.previews OUTPUT_DIRECTORY [--terminal]")
 end

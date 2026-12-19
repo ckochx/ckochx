@@ -37,6 +37,24 @@ defmodule Ckochx.UiPreviewTest do
     end
   end
 
+  test "the deployed design previews use the site CSS and pin the selected theme" do
+    for theme <- ~w(light dark) do
+      html = UiPreview.render_terminal(theme)
+      assert html =~ ~s(<html lang="en" data-theme="#{theme}">)
+      assert html =~ "/* V5 Terminal */"
+      assert html =~ ~s(href="#home")
+      assert html =~ ~s(href="#about")
+      assert html =~ ~s(href="#blog")
+      refute html =~ "<script"
+
+      for post <- Blog.list_posts() do
+        assert html =~ ~s(href="#post-#{post.slug}")
+        assert html =~ ~s(id="post-#{post.slug}")
+        assert html =~ post.title
+      end
+    end
+  end
+
   test "the previews include only their own design stylesheet" do
     for version <- @versions do
       html = UiPreview.render(version)

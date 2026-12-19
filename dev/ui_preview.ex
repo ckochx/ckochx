@@ -37,11 +37,6 @@ defmodule Ckochx.UiPreview do
         {home, blog}
       end
 
-    posts =
-      Enum.map_join(Blog.list_posts(), "\n", fn post ->
-        page("/blog/#{post.slug}", "post-#{post.slug}", "post")
-      end)
-
     """
     <!doctype html>
     <html lang="en">
@@ -65,7 +60,7 @@ defmodule Ckochx.UiPreview do
         <div class="pages">
           #{page("/about", "about", "about")}
           #{blog}
-          #{posts}
+          #{post_pages()}
           #{home}
         </div>
         <footer>Built with Elixir and Tailwind CSS</footer>
@@ -74,18 +69,74 @@ defmodule Ckochx.UiPreview do
     """
   end
 
+  def render_terminal(theme) when theme in ~w(light dark) do
+    styles = File.read!(Application.app_dir(:ckochx, "priv/static/css/site.css"))
+    [header] = Regex.run(~r/<header class="site-header">.*?<\/header>/s, response_body("/"))
+
+    header =
+      header
+      |> String.replace(~r/ aria-current="page"/, "")
+      |> String.replace(~r/<button[^>]*>.*?<\/button>/s, "")
+      |> fragment_links()
+
+    """
+    <!doctype html>
+    <html lang="en" data-theme="#{theme}">
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>ckochx.com · Terminal · #{theme}</title>
+        <style>
+          #{styles}
+          .page { display: none; scroll-margin-top: 8rem; }
+          .page:target, #home { display: block; }
+          .page:target ~ #home { display: none; }
+          body:not(:has(.page:target)) .nav-links [href="#home"],
+          body:has(#home:target) .nav-links [href="#home"],
+          body:has(#about:target) .nav-links [href="#about"],
+          body:has(#blog:target, .page-post:target) .nav-links [href="#blog"] {
+            color: var(--accent);
+            text-decoration: underline;
+          }
+        </style>
+      </head>
+      <body>
+        #{header}
+        <div class="pages">
+          #{page("/about", "about", "about")}
+          #{page("/blog", "blog", "index")}
+          #{post_pages()}
+          #{page("/", "home", "index")}
+        </div>
+        <footer>Built with Elixir</footer>
+      </body>
+    </html>
+    """
+  end
+
+  defp post_pages do
+    Enum.map_join(Blog.list_posts(), "\n", fn post ->
+      page("/blog/#{post.slug}", "post-#{post.slug}", "post")
+    end)
+  end
+
   defp page(path, id, type) do
+    [main] = Regex.run(~r/<main\b.*?<\/main>/s, response_body(path))
+
+    ~s(<div class="page page-#{type}" id="#{id}">#{fragment_links(main)}</div>)
+  end
+
+  defp response_body(path) do
     response = Plug.Test.conn(:get, path) |> WebServer.call(WebServer.init([]))
     200 = response.status
-    [main] = Regex.run(~r/<main\b.*?<\/main>/s, response.resp_body)
+    response.resp_body
+  end
 
-    main =
-      main
-      |> String.replace(~s(href="/blog/), ~s(href="#post-))
-      |> String.replace(~s(href="/blog"), ~s(href="#blog"))
-      |> String.replace(~s(href="/about"), ~s(href="#about"))
-      |> String.replace(~s(href="/"), ~s(href="#home"))
-
-    ~s(<div class="page page-#{type}" id="#{id}">#{main}</div>)
+  defp fragment_links(html) do
+    html
+    |> String.replace(~s(href="/blog/), ~s(href="#post-))
+    |> String.replace(~s(href="/blog"), ~s(href="#blog"))
+    |> String.replace(~s(href="/about"), ~s(href="#about"))
+    |> String.replace(~s(href="/"), ~s(href="#home"))
   end
 end
