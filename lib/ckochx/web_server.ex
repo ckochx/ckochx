@@ -10,24 +10,25 @@ defmodule Ckochx.WebServer do
     gzip: false
   )
 
+  plug(Plug.Head)
   plug(:match)
   plug(:dispatch)
 
   get "/" do
     posts = Ckochx.Blog.list_posts()
     html = render_blog_index(posts)
-    send_resp(conn, 200, html)
+    send_html(conn, html)
   end
 
   get "/about" do
     html = render_about_page()
-    send_resp(conn, 200, html)
+    send_html(conn, html)
   end
 
   get "/blog" do
     posts = Ckochx.Blog.list_posts()
     html = render_blog_index(posts)
-    send_resp(conn, 200, html)
+    send_html(conn, html)
   end
 
   get "/blog/:slug" do
@@ -37,12 +38,18 @@ defmodule Ckochx.WebServer do
 
       post ->
         html = render_blog_post(post)
-        send_resp(conn, 200, html)
+        send_html(conn, html)
     end
   end
 
   match _ do
     send_resp(conn, 404, "Page not found")
+  end
+
+  defp send_html(conn, html) do
+    conn
+    |> put_resp_content_type("text/html")
+    |> send_resp(200, html)
   end
 
   def child_spec(opts) do
