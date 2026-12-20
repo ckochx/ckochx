@@ -56,6 +56,19 @@ defmodule Ckochx.WebServerTest do
     assert article.resp_body =~ "who can decline it?"
   end
 
+  test "the site header and document icons use the shell artwork" do
+    html = request("/").resp_body
+    assert html =~ ~r/<header class="site-header">.*?<img[^>]+src="\/images\/10-shell.svg"/s
+
+    for path <- ~w(/favicon.svg /favicon.ico /favicon-32.png /apple-touch-icon.png) do
+      assert html =~ ~s(href="#{path}")
+      response = request(path)
+      assert response.status == 200
+      assert [type] = get_resp_header(response, "content-type")
+      assert String.starts_with?(type, "image/")
+    end
+  end
+
   test "HEAD / serves the homepage headers" do
     response = request("/", :head)
 

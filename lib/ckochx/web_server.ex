@@ -6,7 +6,7 @@ defmodule Ckochx.WebServer do
   plug(Plug.Static,
     at: "/",
     from: "priv/static",
-    only: ~w(css js images fonts favicon.ico robots.txt),
+    only: ~w(css js images fonts favicon.ico favicon.svg favicon-32.png apple-touch-icon.png robots.txt),
     gzip: false
   )
 
@@ -388,7 +388,7 @@ defmodule Ckochx.WebServer do
     """
     <header class="site-header">
       <nav aria-label="Primary">
-        <a class="brand" href="/"><span aria-hidden="true">CK</span> ckochx.com</a>
+        <a class="brand" href="/"><img src="/images/10-shell.svg" width="60" height="40" alt=""> ckochx.com</a>
         <div class="nav-links">
           #{links}
           <button id="theme-toggle" type="button" aria-pressed="false" hidden>Dark mode</button>
@@ -436,6 +436,10 @@ defmodule Ckochx.WebServer do
           });
         })();
       </script>
+      <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
+      <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+      <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+      <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
       <link rel="stylesheet" href="/css/site.css">
     </head>
     <body class="#{page_class}">
