@@ -39,9 +39,9 @@ defmodule Ckochx.UiPreviewTest do
 
   test "the deployed design previews use the site CSS and pin the selected theme" do
     for theme <- ~w(light dark) do
-      html = UiPreview.render_terminal(theme)
+      html = UiPreview.render_current(theme)
       assert html =~ ~s(<html lang="en" data-theme="#{theme}">)
-      assert html =~ "/* V5 Terminal */"
+      assert html =~ "/* V2A Indigo Studio */"
       assert html =~ ~s(href="#home")
       assert html =~ ~s(href="#about")
       assert html =~ ~s(href="#blog")

@@ -69,7 +69,7 @@ defmodule Ckochx.UiPreview do
     """
   end
 
-  def render_terminal(theme) when theme in ~w(light dark) do
+  def render_current(theme) when theme in ~w(light dark) do
     styles = File.read!(Application.app_dir(:ckochx, "priv/static/css/site.css"))
     [header] = Regex.run(~r/<header class="site-header">.*?<\/header>/s, response_body("/"))
 
@@ -85,7 +85,7 @@ defmodule Ckochx.UiPreview do
       <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>ckochx.com · Terminal · #{theme}</title>
+        <title>ckochx.com · Current design · #{theme}</title>
         <style>
           #{styles}
           .page { display: none; scroll-margin-top: 8rem; }

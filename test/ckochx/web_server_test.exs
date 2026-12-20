@@ -6,7 +6,7 @@ defmodule Ckochx.WebServerTest do
   alias Ckochx.Blog
   alias Ckochx.WebServer
 
-  test "each page uses the shared Terminal stylesheet and accessible theme toggle" do
+  test "each page uses the shared Indigo Studio stylesheet and accessible theme toggle" do
     pages = [{"/", "Home"}, {"/about", "About"}, {"/blog", "Blog"}]
     articles = Enum.map(Blog.list_posts(), &{"/blog/#{&1.slug}", "Blog"})
 
@@ -31,6 +31,11 @@ defmodule Ckochx.WebServerTest do
     assert response.status == 200
     assert response.resp_body =~ "prefers-color-scheme: dark"
     assert response.resp_body =~ ~s([data-theme="dark"])
+    assert response.resp_body =~ "light-dark(#f2efff, #16112d)"
+    assert response.resp_body =~ "#292061"
+    assert response.resp_body =~ "border-bottom: .38rem solid #54d4bc"
+    assert response.resp_body =~ "repeat(2, minmax(0, 1fr))"
+    refute response.resp_body =~ ~r/365d17|b6f76e|scanline/i
   end
 
   test "the actor post is listed on the blog index and served in full" do

@@ -1,4 +1,4 @@
-/* V5 Terminal */
+/* V2A Indigo Studio */
 * { box-sizing: border-box; }
 
 :root { color-scheme: light; }
@@ -8,23 +8,23 @@
 }
 
 body {
-  --ink: light-dark(#202b20, #f0f6eb);
-  --muted: light-dark(#455a47, #bdcbbf);
-  --accent: light-dark(#365d17, #b6f76e);
-  --badge: light-dark(#f6fcec, #19240e);
-  --surface: light-dark(#fafcf5, #1a251e);
-  --row: light-dark(#e8efe1, #243327);
-  --line: light-dark(#899b85, #475c49);
-  --backdrop: light-dark(#eff3e9, #101811);
-  --header: light-dark(#e4eddf, #141e16);
-  --scanline: light-dark(#365d170b, #ffffff06);
-  --radius: .25rem;
-  --panel: clamp(1.1rem, 4vw, 2rem);
+  --ink: light-dark(#211a4c, #f5f1ff);
+  --muted: light-dark(#454064, #d1c9ec);
+  --accent: light-dark(#006a62, #86e5d5);
+  --surface: light-dark(#fff, #231d42);
+  --row: light-dark(#eeebff, #312759);
+  --line: light-dark(#cdc6ea, #55487d);
+  --backdrop: light-dark(#f2efff, #16112d);
+  --radius: 1.5rem;
+  --panel: clamp(1.25rem, 4vw, 2.3rem);
+  --hero: #292061;
+  --hero-ink: #fff;
+  --hero-muted: #dcd6ff;
   margin: 0;
   min-height: 100vh;
   background: var(--backdrop);
   color: var(--ink);
-  font: 1rem/1.65 ui-monospace, Menlo, monospace;
+  font: 1rem/1.6 system-ui, sans-serif;
 }
 
 a { color: var(--accent); text-underline-offset: .22em; }
@@ -44,11 +44,12 @@ img { max-width: 100%; height: auto; }
   z-index: 2;
   top: 0;
   border-bottom: 1px solid var(--line);
-  background: var(--header);
+  background: var(--surface);
+  backdrop-filter: blur(16px);
 }
 
 .site-header nav {
-  max-width: 72rem;
+  max-width: 68rem;
   margin-inline: auto;
   padding: .85rem clamp(1rem, 4vw, 2rem);
   display: flex;
@@ -65,18 +66,17 @@ img { max-width: 100%; height: auto; }
   place-items: center;
   width: 2.1rem;
   height: 2.1rem;
-  border-radius: .2rem;
-  color: var(--badge);
-  background: var(--accent);
+  border-radius: .55rem;
+  color: white;
+  background: #392c7b;
   font-size: .8rem;
 }
-.nav-links { display: flex; flex-wrap: wrap; gap: .4rem; }
-.nav-links a, #theme-toggle {
-  border: 1px solid var(--line);
-  padding: .3rem .7rem;
-  border-radius: .2rem;
-}
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(.7rem, 3vw, 1.45rem); }
+.nav-links a { padding-block: .3rem; }
 #theme-toggle {
+  padding: .3rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
   background: var(--surface);
   color: var(--ink);
   font: inherit;
@@ -91,12 +91,26 @@ img { max-width: 100%; height: auto; }
   text-decoration: underline;
 }
 
-main { width: min(100% - 2rem, 64rem); margin: auto; padding-block: clamp(2.5rem, 6vw, 4rem); }
-main > .text-center:first-child { margin-bottom: 2.65rem; }
-
-main > .text-center:first-child p { margin: .85rem 0 0; max-width: 37rem; font-size: 1.2rem; }
+main { width: min(100% - 2rem, 54rem); margin: auto; padding-block: clamp(2.5rem, 6vw, 4rem); }
+main > .text-center:first-child {
+  margin-bottom: 2.65rem;
+  padding: clamp(2rem, 7vw, 5rem) clamp(1.25rem, 6vw, 4rem);
+  border-radius: 2rem;
+  text-align: left;
+  background:
+    radial-gradient(ellipse at 100% 0, #195766, transparent 62%),
+    var(--hero);
+  border-bottom: .38rem solid #54d4bc;
+}
+main > .text-center:first-child h1 {
+  color: var(--hero-ink);
+  font-size: clamp(2.8rem, 8vw, 5.6rem);
+  letter-spacing: -.065em;
+}
+main > .text-center:first-child p { color: var(--hero-muted); margin: .85rem 0 0; max-width: 37rem; font-size: 1.2rem; }
 
 .page-index main > section:first-of-type,
+.page-index article,
 .page-about section,
 .page-post article > div:first-of-type {
   padding: var(--panel);
@@ -141,8 +155,8 @@ section > .mt-8 a, article > .mt-8 a {
   background: var(--surface);
   font-weight: 650;
 }
-article h2 a { color: var(--accent); text-decoration: none; }
-article h2 a:hover { text-decoration: underline; }
+article h2 a { color: var(--ink); text-decoration: none; }
+article h2 a:hover { color: var(--accent); text-decoration: underline; }
 article time { font-variant-numeric: tabular-nums; }
 article .space-x-4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .55rem; margin-block: .4rem .65rem; color: var(--muted); font-size: .88rem; }
 article > p { margin-bottom: .7rem; }
@@ -154,6 +168,7 @@ article > p { margin-bottom: .7rem; }
 .page-about section p + p { margin-top: .65rem; }
 @media (min-width: 42rem) { .page-about section .grid { grid-template-columns: 1fr 1fr; } }
 
+.page-post main { max-width: 51rem; }
 .page-post article > header { margin-bottom: 1.6rem; }
 .page-post article > header p { font-size: 1.15rem; }
 .prose {
@@ -179,32 +194,12 @@ article > p { margin-bottom: .7rem; }
 .prose :is(th, td) { padding: .5rem; border: 1px solid var(--line); }
 footer { text-align: center; color: var(--muted); border-top: 1px solid var(--line); padding: 1.75rem 1rem; font-size: .86rem; }
 
-.page-post main { max-width: 50rem; }
-main > .text-center:first-child,
-.page-post article > header {
-  text-align: left;
-  padding: clamp(1rem, 4vw, 3rem);
-  border: 1px solid var(--line);
-  border-top: .35rem solid var(--accent);
-  background:
-    repeating-linear-gradient(0deg, transparent 0 5px, var(--scanline) 5px 6px),
-    var(--surface);
-}
-main > .text-center:first-child h1,
-.page-post article > header h1 { color: var(--accent); font-size: clamp(2.25rem, 7vw, 5rem); }
 .page-index section > ul { max-width: none; }
-.page-index section > .space-y-8 { gap: 0; border: 1px solid var(--line); }
-.page-index article { border: 0; background: var(--surface); padding: 1.2rem; }
-.page-index article + article { border-top: 1px solid var(--line); }
-@media (min-width: 53rem) {
-  .page-index main > section:first-of-type {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    align-items: start;
-    gap: 1.4rem;
-  }
-  .page-index section > ul { margin: 0; }
+.page-index article { box-shadow: 0 .35rem 0 var(--line); }
+article > a:last-child { font-weight: 650; }
+
+@media (min-width: 48rem) {
+  .page-index section > .space-y-8 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-.page-about h2 { color: var(--accent); }
 .page-about li svg { margin-right: .4em; }
