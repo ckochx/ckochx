@@ -33,6 +33,24 @@ defmodule Ckochx.WebServerTest do
     assert response.resp_body =~ ~s([data-theme="dark"])
   end
 
+  test "the actor post is listed on the blog index and served in full" do
+    slug = "your-agent-can-ask-mine-gets-to-decide"
+    post = Blog.get_post(slug)
+
+    assert post.title == "Your Agent Can Ask. Mine Gets to Decide."
+    assert post.date == ~D[2026-12-19]
+    assert hd(Blog.list_posts()).slug == slug
+
+    index = request("/blog").resp_body
+    assert index =~ ~s(href="/blog/#{slug}")
+
+    article = request("/blog/#{slug}")
+    assert article.status == 200
+    assert article.resp_body =~ "<h1>Your Agent Can Ask. Mine Gets to Decide.</h1>"
+    assert article.resp_body =~ "Delivered is a transport status"
+    assert article.resp_body =~ "who can decline it?"
+  end
+
   test "HEAD / serves the homepage headers" do
     response = request("/", :head)
 
